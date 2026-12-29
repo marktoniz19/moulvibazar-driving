@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Moulvibazar Driving School Simulator</title>
+<meta name="description" content="Moulvibazar Driving School Simulator। মৌলভীবাজার ও শ্রীমঙ্গলে গাড়ি চালানো শেখার থ্রিডি বাংলা গেম। চৌমুহনা, কুসুমবাগ, মনু নদের সেতু ও চা বাগান, সঙ্গে BRTA ধাঁচের পরীক্ষা, রোড সাইন ও প্রশ্নোত্তর।">
+<meta name="author" content="Md Naeem Ahmed Opu">
+<meta name="theme-color" content="#00663f">
+<link rel="canonical" href="https://moulvibazar-driving.vercel.app/play/"><meta property="og:image" content="https://moulvibazar-driving.vercel.app/img/share.jpg"><meta property="og:title" content="Moulvibazar Driving School Simulator">
+<meta property="og:description" content="মৌলভীবাজারের রাস্তায় ড্রাইভিং অনুশীলন, পুরোটা বাংলায়।">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2300563b' d='M0 0h32v32H0z'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23e0202c'/%3E%3C/svg%3E">
+  <script type="module" src="/play/game.js"></script>
+  <link rel="stylesheet" href="/play/game.css">
+</head>
+<body>
+<canvas id="gl" aria-label="গাড়ি চালানোর দৃশ্য"></canvas>
+<div id="hud" hidden>
+  <div id="nav"><canvas id="arrow" width="120" height="120"></canvas><div><b id="navd"></b><span id="navt"></span></div></div><div id="street"></div><div id="cop" role="status"></div>
+  <div id="tr"><button id="pause" aria-label="বিরতি">II</button><button id="cam">ক্যামেরা</button><button id="faults" aria-label="আমার ভুল"></button><canvas id="limit" width="128" height="128"></canvas><div id="spd"><b>০</b><i>কিমি/ঘণ্টা</i><u><s id="rev"></s></u></div></div>
+  <div id="feed" aria-live="polite"></div><div id="cap" role="status"></div><div id="stop" hidden><span>থামুন</span></div>
+  <div id="sw" hidden></div>
+  <button id="belt" hidden>সিটবেল্ট বাঁধুন</button><div id="call" hidden><span>ফোন বাজছে</span><button data-c="yes">ধরুন</button><button data-c="no">কেটে দিন</button></div>
+  <div id="eyes"><button data-k="q">বাম</button><button data-k="w2">আয়না</button><button data-k="e">ডান</button></div>
+  <div id="spot"><canvas width="96" height="96"></canvas><span></span></div>
+  <div id="arrows"><button data-a="-1" aria-label="বামে ঘোরান"><svg viewBox="0 0 40 40"><path d="M30 4V36L6 20Z"/></svg></button><button data-a="1" aria-label="ডানে ঘোরান"><svg viewBox="0 0 40 40"><path d="M10 4V36L34 20Z"/></svg></button></div>
+  <div id="wheel"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="84" fill="none" stroke="#0c0d0e" stroke-width="24"/><circle cx="100" cy="100" r="92" fill="none" stroke="#4d5257" stroke-width="2"/><circle cx="100" cy="100" r="76" fill="none" stroke="#3a3e42" stroke-width="2"/><path d="M22 88Q60 78 74 84L74 118Q56 124 24 122ZM178 88Q140 78 126 84L126 118Q144 124 176 122ZM84 128H116L110 178H90Z" fill="#17191b"/><circle cx="100" cy="102" r="33" fill="#1d2022" stroke="#3a3e42" stroke-width="2"/><path d="M95 6H105V26H95Z" fill="#c9ccce"/></svg></div>
+  <div id="ind"><button data-i="-1" aria-label="বাম ইন্ডিকেটর"><svg viewBox="0 0 40 30"><path d="M2 15L18 2V9H38V21H18V28Z"/></svg></button><button data-i="1" aria-label="ডান ইন্ডিকেটর"><svg viewBox="0 0 40 30"><path d="M38 15L22 2V9H2V21H22V28Z"/></svg></button></div>
+  <div id="gear"></div>
+  <div id="aux"><button id="horn">হর্ন</button><button id="swb">সুইচ</button></div>
+  <div id="clutch" class="pedal"><i></i><span>ক্লাচ</span></div><div id="brake" class="pedal"><i></i><span>ব্রেক</span></div><div id="gas" class="pedal"><i></i><span>গ্যাস</span></div>
+</div>
+<main id="home" hidden>
+  <div id="hero">
+    <div class="brand"><div class="F" aria-hidden="true"><i></i></div><h1>Moulvibazar<small>Driving School Simulator</small></h1></div>
+    <p>মৌলভীবাজার ও শ্রীমঙ্গলের আসল রাস্তায় গাড়ি চালানো শিখুন।</p>
+    <button id="cont"><small></small><b></b></button>
+    <div class="hb"><button data-go="test">পরীক্ষা</button><button id="free">ইচ্ছেমতো চালান</button></div>
+    <div id="prog"><i></i><span></span></div>
+  </div>
+  <nav id="dock"><button data-go="lessons">পাঠ</button><button data-go="signs">রোড সাইন</button><button data-go="exam">ভুলের ধরন</button><button data-go="smtm">ভাইভা</button><button data-go="quiz">লিখিত প্রশ্ন</button><button data-go="rules">আইনকানুন</button><button data-go="opts">অপশন</button><button data-go="how" class="pt">কীভাবে চালাবেন</button></nav>
+</main>
+<div id="cut"></div>
+<div id="menu" hidden>
+  <div class="top"><button id="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4L7 12L15 20"/></svg>শুরু</button>
+  <nav id="tabs"><button data-t="lessons">পাঠ</button><button data-t="test">পরীক্ষা</button><button data-t="signs">রোড সাইন</button><button data-t="exam">ভুলের ধরন</button><button data-t="smtm">ভাইভা</button><button data-t="quiz">লিখিত প্রশ্ন</button><button data-t="rules">আইনকানুন</button><button data-t="opts">অপশন</button><button data-t="how">কীভাবে চালাবেন</button></nav></div>
+  <section id="page"></section>
+</div>
+<div id="splash"><div class="F" aria-hidden="true"><i></i></div><b>Moulvibazar</b><em>Driving School Simulator</em><span>গাড়ি তৈরি হচ্ছে</span><div class="road"><i></i></div></div>
+<div id="sheet" hidden></div>
+<script>try { if (!document.createElement('canvas').getContext('webgl2')) throw 0; } catch { document.querySelector('#splash span').textContent = 'এই ব্রাউজারে থ্রিডি চলে না। ক্রোম হালনাগাদ করে আবার খুলুন, বা অন্য ফোনে চেষ্টা করুন।'; document.querySelector('#splash .road').hidden = true; }</script>
+</body>
+</html>
