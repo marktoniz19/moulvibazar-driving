@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://moulvibazar-driving.vercel.app/sitemap.xml
+Sitemap: https://mdssimulator.vercel.app/sitemap.xml
